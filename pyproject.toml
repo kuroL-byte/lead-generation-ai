@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "real-estate-lead-conversion"
+version = "0.1.0"
+description = "Production-ready MVP backend for real estate lead conversion"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.13.2",
+    "email-validator>=2.2.0",
+    "fastapi>=0.111.0",
+    "httpx>=0.27.0",
+    "passlib>=1.7.4",
+    "psycopg[binary]>=3.2.1",
+    "pydantic>=2.8.2",
+    "pydantic-settings>=2.4.0",
+    "python-jose[cryptography]>=3.3.0",
+    "python-multipart>=0.0.9",
+    "redis>=5.0.8",
+    "rq>=1.16.2",
+    "sqlalchemy>=2.0.32",
+    "uvicorn[standard]>=0.30.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.2",
+    "pytest-asyncio>=0.23.8",
+    "ruff>=0.5.7",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
